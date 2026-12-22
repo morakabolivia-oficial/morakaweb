@@ -1,0 +1,31 @@
+FOTOS DE LAS PIEZAS DE MORAKA STUDIO
+=====================================
+
+Cada pieza muestra 3 fotos en su ficha:
+  1) FOTO PRINCIPAL (grande)  -> ya está cargada (la de portada).
+  2) FOTO 2 (mitad de tamaño) -> la pone usted con el nombre clave de abajo.
+  3) FOTO 3 (mitad de tamaño) -> la pone usted con el nombre clave de abajo.
+
+Mientras una foto no exista, la ficha muestra un recuadro "Foto próximamente".
+En cuanto copie el archivo a ESTA carpeta (assets/studio/) con el nombre exacto, aparece sola.
+No hay que tocar el código.
+
+NOMBRES CLAVE (extensión: .jpg, .jpeg, .png o .webp)
+-----------------------------------------------------
+01 Mesa redonda de madera y resina ........ mesa-redonda-2     mesa-redonda-3
+02 Taquera de pared con LED y yakisugi .... taquera-2          taquera-3
+03 Destapador de pared personalizado ...... destapador-2       destapador-3
+04 Mesas gemelas de madera y resina ....... mesas-gemelas-2    mesas-gemelas-3
+05 Mesón de madera de morado .............. meson-morado-2     meson-morado-3
+06 Tabla rectangular con diseño y logo .... tabla-logo-2       tabla-logo-3
+07 Mesón de madera y resina ............... meson-resina-2     meson-resina-3
+
+Ejemplo: para la foto 2 de la mesa redonda, guarde el archivo como
+  assets/studio/mesa-redonda-2.jpg
+
+CONSEJOS
+--------
+- Medida recomendada: 1200 px de ancho o más. Peso ideal: menos de 400 KB por foto.
+- La foto 2 y la foto 3 se muestran en formato casi cuadrado: ponga el objeto principal al centro.
+- Las fotos nunca se deforman: si la proporción es distinta, se recortan un poco los bordes.
+- La foto principal (grande) sale de assets/productos/ y se cambia desde allí.

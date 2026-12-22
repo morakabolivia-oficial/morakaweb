@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moraka-bolivia.com/sitemap.xml
