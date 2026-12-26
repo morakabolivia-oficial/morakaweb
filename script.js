@@ -71,7 +71,7 @@
   }
 
   /* ---- Catalog cards → download PDF ---- */
-  document.querySelectorAll('.producto-tarjeta').forEach(function (tarjeta) {
+  document.querySelectorAll('.producto-tarjeta[data-pdf]').forEach(function (tarjeta) {
     tarjeta.setAttribute('role', 'button');
     tarjeta.setAttribute('tabindex', '0');
     var nombre = tarjeta.querySelector('.producto-nombre');

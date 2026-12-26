@@ -1662,3 +1662,64 @@ body.modal-abierto { overflow: hidden; }
 .visor-pedir[hidden] { display: none; }
 .visor-pedir svg { width: 1.05rem; height: 1.05rem; }
 .visor:has(.visor-pedir:not([hidden])) img { max-height: 70vh; }
+
+/* ════════ TABLAS REDONDAS ════════ */
+a.producto-tarjeta { display: block; color: inherit; text-decoration: none; }
+.rd-hero { padding: 10rem 0 4rem; text-align: center; }
+.rd-hero h1 { font-family: var(--serif); font-size: clamp(3rem, 8vw, 5.6rem); font-weight: 300; line-height: 1; color: var(--cream); text-wrap: balance; }
+.rd-hero h1 em { color: var(--gold); }
+.rd-hero p { max-width: 48ch; margin: 1.5rem auto 0; font-size: 1rem; line-height: 1.8; color: #A89E8B; text-wrap: pretty; }
+.rd-volver { display: inline-block; margin-bottom: 1.6rem; padding: .5rem 0; font-size: .8rem; color: var(--gold); text-underline-offset: 5px; text-decoration-color: var(--line); }
+.rd-volver:hover { text-decoration-color: var(--gold); }
+
+.rd-lista { padding-bottom: 6rem; }
+.rd-lista .envoltorio { display: grid; gap: 1.5rem; }
+.rd-pieza {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 4rem;
+  padding: 3.5rem 4rem; background: #000; border: 1px solid var(--line2); border-radius: .3rem;
+  scroll-margin-top: 6rem;
+}
+.rd-fondo {
+  position: absolute; z-index: -1; right: -24%; top: 50%; width: 68%; max-width: none; height: auto;
+  transform: translateY(-50%); opacity: .5; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 85%); mask-image: linear-gradient(90deg, transparent 8%, #000 85%);
+}
+.rd-foto { display: block; width: 100%; max-width: 500px; padding: 0; border: 0; background: none; border-radius: 50%; justify-self: center; }
+.rd-foto img { width: 100%; height: auto; transition: transform .8s var(--ease); }
+.rd-foto:hover img { transform: rotate(4deg) scale(1.015); }
+.rd-texto h2 { font-family: var(--serif); font-size: clamp(2.5rem, 4.6vw, 4rem); font-weight: 400; line-height: .98; color: var(--cream); }
+.rd-texto h2 span { display: block; color: var(--tono); }
+.rd-texto > p { margin: 1.5rem 0 1.8rem; max-width: 42ch; font-size: .98rem; line-height: 1.8; color: #CFC5B1; text-wrap: pretty; }
+.rd-medidas { display: flex; gap: 2.5rem; margin-bottom: 1.6rem; }
+.rd-medidas dt { font-size: .8rem; color: #A89E8B; }
+.rd-medidas dd { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; color: var(--cream); }
+.rd-texto .mod-pedir { max-width: 20rem; background: rgba(0,0,0,.55); }
+.rd-texto .mod-pedir:hover, .rd-texto .mod-pedir:focus-visible { background: var(--gold); }
+
+.rd-vendidas { padding: 6rem 0 7rem; border-top: 1px solid var(--line); }
+.rd-vendidas-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: center; }
+.rd-vendidas-texto h2 { font-size: clamp(2.2rem, 4vw, 3rem); }
+.rd-vendidas-texto p { margin: 1.3rem 0 2rem; max-width: 46ch; font-size: .96rem; line-height: 1.8; color: #A89E8B; }
+.rd-vendidas-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.rd-vendida { text-align: center; }
+.rd-vendida-foto { aspect-ratio: 1; display: grid; place-items: center; }
+.rd-vendida-foto img { width: 100%; height: auto; filter: grayscale(.75) brightness(.62); transition: filter .5s; }
+.rd-vendida:hover .rd-vendida-foto img { filter: none; }
+.rd-vendida small { display: block; margin-top: 1.1rem; font-size: .8rem; color: #A89E8B; }
+.rd-vendida strong { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--cream); }
+.rd-vendida a { display: inline-block; padding: .5rem 0; font-size: .82rem; color: var(--gold); text-underline-offset: 5px; text-decoration-color: var(--line); }
+.rd-vendida a:hover { text-decoration-color: var(--gold); }
+
+@media (max-width: 860px) {
+  .rd-hero { padding: 7.5rem 0 2.8rem; }
+  .rd-pieza { grid-template-columns: 1fr; gap: 1.9rem; padding: 1.6rem 1.4rem 1.8rem; }
+  .rd-foto { max-width: 400px; }
+  .rd-fondo { top: auto; bottom: -12%; right: -45%; width: 115%; transform: none; opacity: .2; }
+  .rd-texto h2 span { display: inline; }
+  .rd-texto .mod-pedir { max-width: none; }
+  .rd-lista { padding-bottom: 4rem; }
+  .rd-vendidas { padding: 4rem 0 4.5rem; }
+  .rd-vendidas-grid { grid-template-columns: 1fr; gap: 2.8rem; }
+  .rd-vendidas-fotos { gap: 1.2rem; }
+}
