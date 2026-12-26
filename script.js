@@ -290,6 +290,7 @@
   if (visor && typeof visor.showModal === 'function' && Object.keys(grupos).length) {
     var visorImg = document.getElementById('visorImg');
     var visorPie = document.getElementById('visorPie');
+    var visorPedir = document.getElementById('visorPedir');
     var lista = [], actualV = 0;
 
     function mostrar(i) {
@@ -299,6 +300,11 @@
       visorImg.src = el.getAttribute('data-src') || (img ? img.currentSrc || img.src : '');
       visorImg.alt = el.getAttribute('data-alt') || (img ? img.alt : '');
       visorPie.textContent = el.getAttribute('data-cap') || '';
+      if (visorPedir) {
+        var pedido = el.getAttribute('data-pedir');
+        visorPedir.hidden = !pedido;
+        if (pedido) visorPedir.href = pedido;
+      }
     }
     function abrir(el) {
       lista = grupos[el.getAttribute('data-visor')];
@@ -322,6 +328,35 @@
       if (e.key === 'ArrowRight') mostrar(actualV + 1);
     });
   }
+
+  /* ---- Videos en bucle: se descargan al acercarse y solo corren mientras se ven ---- */
+  document.querySelectorAll('video[data-video-auto]').forEach(function (v) {
+    var btn = v.parentNode.querySelector('.video-btn');
+    var ahorro = navigator.connection && navigator.connection.saveData;
+    var quiere = !prefersReducedMotion && !ahorro;
+    function reproducir() {
+      if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function pintar() {
+      v.parentNode.classList.toggle('reproduciendo', !v.paused);
+      if (btn) btn.setAttribute('aria-label', v.paused ? 'Reproducir video' : 'Pausar video');
+    }
+    v.addEventListener('play', pintar);
+    v.addEventListener('pause', pintar);
+    if (btn) btn.addEventListener('click', function () {
+      quiere = v.paused;
+      if (quiere) reproducir(); else v.pause();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        if (en[en.length - 1].isIntersecting) { if (quiere) reproducir(); }
+        else if (!v.paused) v.pause();
+      }, { threshold: 0.2 }).observe(v);
+    }
+  });
 
   /* ---- Filtros del catálogo: mantener visible el botón elegido ---- */
   document.querySelectorAll('.filtro-btn').forEach(function (b) {
